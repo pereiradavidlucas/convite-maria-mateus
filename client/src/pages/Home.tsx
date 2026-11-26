@@ -60,11 +60,13 @@ export default function Home() {
     }
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
+    const guestPhone = String(data.get("guestPhone") ?? "").trim();
     const companions = Number(data.get("companions") ?? 0);
     const note = String(data.get("message") ?? "").trim();
     const lines = [
       "Olá, Maria Vitória e Mateus Gustavo! Confirmo minha presença no casamento:",
       `Nome: ${name}`,
+      `Telefone: ${guestPhone}`,
       `Acompanhantes: ${companions}`,
       note ? `Mensagem: ${note}` : "",
     ].filter(Boolean);
@@ -74,6 +76,7 @@ export default function Home() {
 
   return (
     <main id="topo">
+      <div className="page-photo" aria-hidden="true" style={{ backgroundImage: `linear-gradient(rgba(245,240,232,.12),rgba(245,240,232,.12)), url("${COUPLE_PHOTOS[0]}")` }} />
       <section className="hero" aria-labelledby="couple-name">
         <div className="hero-photo" aria-hidden="true">
           <AnimatePresence mode="sync">
@@ -99,7 +102,7 @@ export default function Home() {
             <div className="plaque-date"><strong>09</strong><div><span>JANEIRO</span><b>2027</b></div></div>
             <div className="plaque-rule" />
             <div className="plaque-info"><Clock3 size={17} /><span><small>HORÁRIO</small><b>16 horas</b></span></div>
-            <div className="plaque-info"><MapPin size={17} /><span><small>LOCAL</small><b>{PLACE}</b></span></div>
+            <div className="plaque-info"><MapPin size={17} /><span><small>LOCAL</small><a className="plaque-place-link" href={MAP_URL} target="_blank" rel="noreferrer">{PLACE}</a></span></div>
             <a className="plaque-map" href={MAP_URL} target="_blank" rel="noreferrer">Abrir localização <MoveUpRight size={14} /></a>
             <div className="plaque-countdown">
               <p>CONTAGEM REGRESSIVA</p>
@@ -136,7 +139,7 @@ export default function Home() {
         <div className="event-modules">
           <Reveal className="event-module"><span className="module-no">A / DATA</span><CalendarDays size={21} strokeWidth={1.3} /><strong>09 JAN<br />2027</strong><small>SÁBADO</small></Reveal>
           <Reveal className="event-module" delay={0.08}><span className="module-no">B / HORÁRIO</span><Clock3 size={21} strokeWidth={1.3} /><strong>16:00</strong><small>HORÁRIO DA CELEBRAÇÃO</small></Reveal>
-          <Reveal className="event-module event-module--place" delay={0.16}><span className="module-no">C / LOCAL</span><MapPin size={21} strokeWidth={1.3} /><strong>{PLACE}</strong><a href={MAP_URL} target="_blank" rel="noreferrer">VER NO MAPA <MoveUpRight size={13} /></a></Reveal>
+          <Reveal className="event-module event-module--place" delay={0.16}><span className="module-no">C / LOCAL</span><MapPin size={21} strokeWidth={1.3} /><a className="event-place-link" href={MAP_URL} target="_blank" rel="noreferrer">{PLACE}</a><a href={MAP_URL} target="_blank" rel="noreferrer">VER NO MAPA <MoveUpRight size={13} /></a></Reveal>
         </div>
       </section>
 
@@ -145,8 +148,9 @@ export default function Home() {
         <Reveal className="rsvp-form-wrap" delay={0.12}>
           <form className="rsvp-form" onSubmit={submitRsvp}>
             <label className="field"><span>01 / SEU NOME</span><input name="name" type="text" placeholder="Nome completo" autoComplete="name" required maxLength={100} /></label>
-            <label className="field"><span>02 / ACOMPANHANTES</span><select name="companions" defaultValue="0"><option value="0">Somente eu</option>{[1, 2, 3, 4, 5, 6].map((number) => <option key={number} value={number}>{number} acompanhante{number > 1 ? "s" : ""}</option>)}</select></label>
-            <label className="field"><span>03 / UMA MENSAGEM <small>OPCIONAL</small></span><textarea name="message" rows={3} placeholder="Deixe um carinho para os noivos…" maxLength={500} /></label>
+            <label className="field"><span>02 / SEU TELEFONE</span><input name="guestPhone" type="tel" inputMode="tel" placeholder="(00) 00000-0000" autoComplete="tel" required maxLength={25} /></label>
+            <label className="field"><span>03 / ACOMPANHANTES</span><select name="companions" defaultValue="0"><option value="0">Somente eu</option>{[1, 2, 3, 4, 5, 6].map((number) => <option key={number} value={number}>{number} acompanhante{number > 1 ? "s" : ""}</option>)}</select></label>
+            <label className="field"><span>04 / UMA MENSAGEM <small>OPCIONAL</small></span><textarea name="message" rows={3} placeholder="Deixe um carinho para os noivos…" maxLength={500} /></label>
             <button className="whatsapp-button" type="submit"><MessageCircle size={18} /> ENVIAR PELO WHATSAPP <ArrowRight size={16} /></button>
           </form>
           <AnimatePresence>{rsvpMessage && <motion.p className="rsvp-status" role="status" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{rsvpMessage}</motion.p>}</AnimatePresence>
