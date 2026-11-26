@@ -44,7 +44,7 @@ a { color: inherit; }
 .action-solid:hover { background: #fff9f1; transform: translateY(-2px); }
 .action-text { display: inline-flex; align-items: center; gap: 6px; color: #f1c0a3; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
 .action-text:hover { color: #fff7ef; }
-.date-plaque { min-height: 595px; padding: 26px 32px 23px; position: relative; display: flex; flex-direction: column; color: #fff6eb; background: #a65539; box-shadow: 0 22px 60px rgba(34,23,17,.24); }
+.date-plaque { min-height: 595px; padding: 26px 32px 23px; position: relative; display: flex; flex-direction: column; color: #fff6eb; background: transparent; box-shadow: 0 22px 60px rgba(34,23,17,.24); }
 .date-plaque::before { content: ''; position: absolute; left: 0; top: 0; width: 7px; height: 100%; background: #c47856; }
 .plaque-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 17px; border-bottom: 1px solid rgba(255,242,225,.32); font-size: 7px; letter-spacing: .16em; color: rgba(255,246,235,.8); }
 .plaque-heading span:last-child { font-family: 'Cormorant Garamond',serif; font-size: 14px; letter-spacing: .1em; }

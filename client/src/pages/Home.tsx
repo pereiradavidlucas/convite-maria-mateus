@@ -64,7 +64,7 @@ export default function Home() {
     const companions = Number(data.get("companions") ?? 0);
     const note = String(data.get("message") ?? "").trim();
     const lines = [
-      "Olá, Maria Vitória e Mateus Gustavo! Confirmo minha presença no casamento:",
+      "Olá, Maria e Mateus ! Confirmo minha presença no casamento:",
       `Nome: ${name}`,
       `Telefone: ${guestPhone}`,
       `Acompanhantes: ${companions}`,
@@ -85,7 +85,7 @@ export default function Home() {
         </div>
         <div className="hero-overlay" aria-hidden="true" />
         <header className="topbar">
-          <a className="brand" href="#topo" aria-label="Maria Vitória e Mateus Gustavo — início"><span>M</span><i>+</i><span>M</span></a>
+          <a className="brand" href="#topo" aria-label="Maria  e Mateus  — início"><span>M</span><i>+</i><span>M</span></a>
           <div className="topbar-caption">UM CONVITE · 09 JAN 2027</div>
           <nav aria-label="Navegação principal"><a href="#familias">Nossa união</a><a href="#detalhes">A celebração</a><a className="nav-rsvp" href="#presenca">RSVP <MoveUpRight size={13} /></a></nav>
         </header>
@@ -93,12 +93,12 @@ export default function Home() {
           <div className="hero-copy">
             <div className="issue-line"><span>01</span><i /> CASAMENTO · 2027</div>
             <p className="hero-kicker">Com a bênção de Deus e de nossas famílias</p>
-            <h1 id="couple-name"><span>Maria Vitória</span><b>&amp;</b><span>Mateus<br className="desktop-only" /> Gustavo</span></h1>
+            <h1 id="couple-name"><span>Maria </span><b>&amp;</b><span>Mateus<br className="desktop-only" /> </span></h1>
             <p className="hero-invite">Convidamos você para celebrar<br className="desktop-only" /> conosco esse momento tão especial.</p>
             <div className="hero-actions"><a className="action-solid" href="#detalhes">Ver detalhes <ArrowDown size={15} /></a><a className="action-text" href="#presenca">Confirmar presença <MoveUpRight size={14} /></a></div>
           </div>
           <aside className="date-plaque" aria-label="Data e local do casamento">
-            <div className="plaque-heading"><span>GUARDE ESTA DATA</span><span>09 / 01 / 27</span></div>
+            <div className="plaque-heading"><span>GUARDE ESTA DAasasTA</span><span>09 / 01 / 27</span></div>
             <div className="plaque-date"><strong>09</strong><div><span>JANEIRO</span><b>2027</b></div></div>
             <div className="plaque-rule" />
             <div className="plaque-info"><Clock3 size={17} /><span><small>HORÁRIO</small><b>16 horas</b></span></div>
@@ -158,7 +158,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <footer className="footer"><span className="footer-edition">EDIÇÃO 01 · 09.01.2027</span><p className="footer-names">Maria Vitória <i>&amp;</i> Mateus Gustavo</p><p>Com amor, esperamos por você.</p><a href="#topo">VOLTAR AO TOPO ↑</a></footer>
+      <footer className="footer"><span className="footer-edition">EDIÇÃO 01 · 09.01.2027</span><p className="footer-names">Maria  <i>&amp;</i> Mateus Gustavo</p><p>Com amor, esperamos por você.</p><a href="#topo">VOLTAR AO TOPO ↑</a></footer>
     </main>
   );
 }
