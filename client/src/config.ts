@@ -7,6 +7,6 @@ export const WHATSAPP_NUMBER = "5538991592572";
 
 /** Coloque a segunda foto em client/public/images/casal-02.jpeg. */
 export const COUPLE_PHOTOS = [
-  "/images/casal-01.jpeg",
   "/images/casal-02.jpeg",
+  "/images/casal-05.jpeg",
 ];

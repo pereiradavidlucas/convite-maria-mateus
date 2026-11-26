@@ -86,8 +86,8 @@ export default function Home() {
         <div className="hero-overlay" aria-hidden="true" />
         <header className="topbar">
           <a className="brand" href="#topo" aria-label="Maria  e Mateus  — início"><span>M</span><i>+</i><span>M</span></a>
-          <div className="topbar-caption">UM CONVITE · 09 JAN 2027</div>
-          <nav aria-label="Navegação principal"><a href="#familias">Nossa união</a><a href="#detalhes">A celebração</a><a className="nav-rsvp" href="#presenca">RSVP <MoveUpRight size={13} /></a></nav>
+          <div className="topbar-caption">09 JAN 2027</div>
+          <nav aria-label="Navegação principal"><a href="#familias">Nossa união</a><a href="#detalhes">A celebração</a><a href="#presenca">Presença <MoveUpRight size={13} /></a></nav>
         </header>
         <div className="hero-layout">
           <div className="hero-copy">
@@ -98,7 +98,7 @@ export default function Home() {
             <div className="hero-actions"><a className="action-solid" href="#detalhes">Ver detalhes <ArrowDown size={15} /></a><a className="action-text" href="#presenca">Confirmar presença <MoveUpRight size={14} /></a></div>
           </div>
           <aside className="date-plaque" aria-label="Data e local do casamento">
-            <div className="plaque-heading"><span>GUARDE ESTA DAasasTA</span><span>09 / 01 / 27</span></div>
+            <div className="plaque-heading"><span>GUARDE ESTA DATA</span><span>09 / 01 / 27</span></div>
             <div className="plaque-date"><strong>09</strong><div><span>JANEIRO</span><b>2027</b></div></div>
             <div className="plaque-rule" />
             <div className="plaque-info"><Clock3 size={17} /><span><small>HORÁRIO</small><b>16 horas</b></span></div>
@@ -128,7 +128,7 @@ export default function Home() {
             <blockquote>“Assim, eles já não são dois, mas sim uma só carne.”<cite>MATEUS 19:6</cite></blockquote>
             <div className="family-list">
               <div className="family-row"><span className="family-label">NOSSOS PAIS · 01</span><p>Ana Martins de Melo<br /><i>&amp;</i><br />Joaquim Lopes de Oliveira Filho</p></div>
-              <div className="family-row"><span className="family-label">NOSSOS PAIS · 02</span><p>Geraldo<br /><i>&amp;</i><br />Luciene</p></div>
+              <div className="family-row"><span className="family-label">NOSSOS PAIS · 02</span><p>Geraldo Nunes de Brito<br /><i>&amp;</i><br />Luciene Santos</p></div>
             </div>
           </Reveal>
         </div>
@@ -144,9 +144,10 @@ export default function Home() {
       </section>
 
       <section className="rsvp-section" id="presenca">
-        <Reveal className="rsvp-intro"><p className="section-no">03 <span>— RSVP</span></p><h2>Você faz parte<br /><em>desse dia.</em></h2><p>Conte pra gente se você vem. Vamos abrir uma mensagem para você enviar sua confirmação diretamente pelo WhatsApp.</p><div className="rsvp-signoff">Com carinho, <span>Maria &amp; Mateus</span></div></Reveal>
+        <Reveal className="rsvp-intro"><p className="section-no">03 <span>— Presença</span></p><h2>Você faz parte<br /><em>desse dia.</em></h2><p>Conte pra gente se você vem. Vamos abrir uma mensagem para você enviar sua confirmação diretamente pelo WhatsApp.</p><div className="rsvp-signoff">Com carinho, <span>Maria &amp; Mateus</span></div></Reveal>
         <Reveal className="rsvp-form-wrap" delay={0.12}>
           <form className="rsvp-form" onSubmit={submitRsvp}>
+            <h2 className="rsvp-form-heading">Confirme sua presença ate dia 22 de dezembro !!!</h2>
             <label className="field"><span>01 / SEU NOME</span><input name="name" type="text" placeholder="Nome completo" autoComplete="name" required maxLength={100} /></label>
             <label className="field"><span>02 / SEU TELEFONE</span><input name="guestPhone" type="tel" inputMode="tel" placeholder="(00) 00000-0000" autoComplete="tel" required maxLength={25} /></label>
             <label className="field"><span>03 / ACOMPANHANTES</span><select name="companions" defaultValue="0"><option value="0">Somente eu</option>{[1, 2, 3, 4, 5, 6].map((number) => <option key={number} value={number}>{number} acompanhante{number > 1 ? "s" : ""}</option>)}</select></label>
@@ -158,7 +159,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <footer className="footer"><span className="footer-edition">EDIÇÃO 01 · 09.01.2027</span><p className="footer-names">Maria  <i>&amp;</i> Mateus Gustavo</p><p>Com amor, esperamos por você.</p><a href="#topo">VOLTAR AO TOPO ↑</a></footer>
+      <footer className="footer"><span className="footer-edition"> 09.01.2027</span><p className="footer-names">Maria  <i>&amp;</i> Mateus </p><p>Com amor, esperamos por você.</p><a href="#topo">VOLTAR AO TOPO ↑</a></footer>
     </main>
   );
 }
